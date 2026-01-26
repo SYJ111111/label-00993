@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # MySQL 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: scf-admin-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: scf_admin
+      MYSQL_USER: scf_admin
+      MYSQL_PASSWORD: scf_admin123
+      TZ: Asia/Shanghai
+    ports:
+      - "3307:3306"  # 映射到 3307 避免与本地 MySQL 冲突
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scf-backend/sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - scf-network
+
+  # 后端服务
+  backend:
+    build:
+      context: ./scf-backend
+      dockerfile: Dockerfile
+    container_name: scf-admin-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      JWT_SECRET: scf-admin-jwt-secret-key-2024
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: scf_admin
+      DB_PASSWORD: scf_admin123
+      DB_NAME: scf_admin
+    ports:
+      - "3000:3000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - scf-network
+
+  # 前端服务
+  frontend:
+    build:
+      context: ./admin-frontend
+      dockerfile: Dockerfile
+    container_name: scf-admin-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - scf-network
+
+networks:
+  scf-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

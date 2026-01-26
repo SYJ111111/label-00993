@@ -1,0 +1,29 @@
+# serverless.yml - 腾讯云函数配置
+component: scf
+name: scf-admin-backend
+app: scf-admin-app
+
+inputs:
+  name: scf-admin-backend
+  src: ./
+  handler: index.main_handler
+  runtime: Nodejs16.13
+  region: ap-guangzhou
+  memorySize: 256
+  timeout: 30
+  environment:
+    variables:
+      NODE_ENV: production
+      JWT_SECRET: ${env:JWT_SECRET}
+      DB_HOST: ${env:DB_HOST}
+      DB_PORT: ${env:DB_PORT}
+      DB_USER: ${env:DB_USER}
+      DB_PASSWORD: ${env:DB_PASSWORD}
+      DB_NAME: ${env:DB_NAME}
+  events:
+    - apigw:
+        parameters:
+          endpoints:
+            - path: /api/{path}
+              method: ANY
+              enableCORS: true

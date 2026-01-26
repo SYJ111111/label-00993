@@ -1,93 +1,214 @@
-# label-00993
+# 腾讯云函数后台管理系统
 
+基于 Vue 3 + Element Plus + 腾讯云函数 (SCF) 的后台管理系统，提供云函数的可视化管理功能。
 
+## 1. How to Run
 
-## Getting started
+### 环境要求
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- Node.js 18.x 或更高版本
+- MySQL 8.0
+- pnpm 或 npm
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 数据库初始化
 
-## Add your files
+```bash
+# 1. 登录 MySQL
+mysql -u root -p
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+# 2. 执行建表脚本
+source scf-backend/sql/schema.sql
+```
+
+### 后端启动
+
+```bash
+# 进入后端目录
+cd scf-backend
+
+# 复制环境变量文件并修改配置
+cp .env.example .env
+
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+```
+
+后端服务将在 http://localhost:3000 启动
+
+### 前端启动
+
+```bash
+# 进入前端目录
+cd admin-frontend
+
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+```
+
+前端服务将在 http://localhost:5173 启动
+
+### Docker 启动（可选）
+
+```bash
+# 使用 docker-compose 一键启动
+docker-compose up -d
+
+# 查看日志
+docker-compose logs -f
+```
+
+## 2. Services
+
+| 服务 | 端口 | 说明 |
+|------|------|------|
+| admin-frontend | 5173 | 前端管理界面 |
+| scf-backend | 3000 | 后端 API 服务 |
+| mysql | 3307 | MySQL 数据库（Docker 映射端口，避免与本地 MySQL 冲突） |
+
+### API 接口
+
+| 模块 | 路径 | 说明 |
+|------|------|------|
+| 认证 | /api/auth/* | 登录、登出、获取用户信息 |
+| 用户管理 | /api/users/* | 用户 CRUD 操作 |
+| 云函数管理 | /api/functions/* | 云函数 CRUD、调用、日志 |
+| 操作日志 | /api/logs/* | 操作日志查询、导出 |
+| 仪表盘 | /api/dashboard/* | 统计数据、最近日志 |
+
+## 3. 测试账号
+
+| 用户名 | 密码 | 说明 |
+|--------|------|------|
+| admin | admin123 | 管理员账号 |
+| demo | admin123 | 演示账号 |
+
+## 4. 题目内容
+
+使用 vue-element-plus-admin 开发一个腾讯云函数开发的后台管理项目。
+
+---
+
+## 功能特性
+
+### 用户认证
+- JWT Token 认证
+- 登录/登出
+- 会话持久化
+
+### 仪表盘
+- 统计卡片（用户数、函数数、调用次数等）
+- 最近操作日志
+- 快捷操作入口
+
+### 云函数管理
+- 函数列表（支持搜索、分页）
+- 新增/编辑/删除函数
+- 函数调用测试
+- 调用日志查看
+
+### 用户管理
+- 用户列表（支持搜索、分页）
+- 新增/编辑/删除用户
+- 用户状态管理
+
+### 操作日志
+- 日志列表（支持筛选、分页）
+- 日志导出（CSV 格式）
+
+## 技术栈
+
+### 前端
+- Vue 3 + Composition API
+- Vite 5
+- Element Plus
+- Pinia 状态管理
+- Vue Router 4
+- Axios
+- SCSS
+
+### 后端
+- Node.js 18+
+- 腾讯云函数 (SCF)
+- Express (本地开发)
+- MySQL 8.0
+- JWT 认证
+- bcryptjs 密码加密
+
+## 项目结构
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.jzxhnh.com/prompt2repo/label-00993.git
-git branch -M main
-git push -uf origin main
+├── admin-frontend/          # 前端项目
+│   ├── src/
+│   │   ├── api/             # API 接口
+│   │   ├── layout/          # 布局组件
+│   │   ├── router/          # 路由配置
+│   │   ├── store/           # 状态管理
+│   │   ├── styles/          # 全局样式
+│   │   └── views/           # 页面视图
+│   ├── package.json
+│   └── vite.config.js
+│
+├── scf-backend/             # 后端项目
+│   ├── src/
+│   │   ├── config/          # 配置文件
+│   │   ├── controllers/     # 控制器
+│   │   ├── middleware/      # 中间件
+│   │   ├── services/        # 服务层
+│   │   └── utils/           # 工具类
+│   ├── sql/                 # SQL 脚本
+│   ├── index.js             # 云函数入口
+│   ├── local-server.js      # 本地开发服务器
+│   ├── serverless.yml       # 云函数配置
+│   └── package.json
+│
+├── docs/                    # 项目文档
+│   └── project_design.md    # 设计文档
+│
+├── docker-compose.yml       # Docker 编排
+├── .gitignore
+└── README.md
 ```
 
-## Integrate with your tools
+## 部署说明
 
-* [Set up project integrations](https://gitlab.jzxhnh.com/prompt2repo/label-00993/-/settings/integrations)
+### 腾讯云函数部署
 
-## Collaborate with your team
+1. 安装 Serverless CLI
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+npm install -g serverless
+```
 
-## Test and Deploy
+2. 配置腾讯云密钥
 
-Use the built-in continuous integration in GitLab.
+```bash
+serverless credentials set --secretId xxx --secretKey xxx
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+3. 部署云函数
 
-***
+```bash
+cd scf-backend
+serverless deploy
+```
 
-# Editing this README
+### 前端部署
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```bash
+cd admin-frontend
 
-## Suggestions for a good README
+# 构建生产版本
+npm run build
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+# 部署 dist 目录到静态服务器或 CDN
+```
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+MIT

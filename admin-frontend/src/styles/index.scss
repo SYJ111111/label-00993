@@ -1,0 +1,246 @@
+// 全局样式
+// ============================================
+
+// 变量定义
+$primary-color: #409EFF;
+$success-color: #67C23A;
+$warning-color: #E6A23C;
+$danger-color: #F56C6C;
+$info-color: #909399;
+$bg-color: #F5F7FA;
+$card-bg: #FFFFFF;
+$text-primary: #303133;
+$text-regular: #606266;
+$text-secondary: #909399;
+$border-color: #DCDFE6;
+$border-radius: 8px;
+$shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+
+// 重置样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+  font-size: 14px;
+  color: $text-primary;
+  background-color: $bg-color;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// 通用类
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 页面容器
+.page-container {
+  padding: 24px;
+  min-height: calc(100vh - 60px);
+}
+
+// 卡片样式
+.page-card {
+  background: $card-bg;
+  border-radius: $border-radius;
+  box-shadow: $shadow;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+// 页面标题
+.page-header {
+  margin-bottom: 24px;
+  
+  .page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0;
+  }
+  
+  .page-description {
+    font-size: 14px;
+    color: $text-secondary;
+    margin-top: 8px;
+  }
+}
+
+// 搜索区域
+.search-box {
+  background: $card-bg;
+  border-radius: $border-radius;
+  box-shadow: $shadow;
+  padding: 20px;
+  margin-bottom: 16px;
+  
+  .el-form-item {
+    margin-bottom: 0;
+    margin-right: 16px;
+  }
+}
+
+// 表格区域
+.table-box {
+  background: $card-bg;
+  border-radius: $border-radius;
+  box-shadow: $shadow;
+  padding: 20px;
+  
+  .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    
+    .table-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: $text-primary;
+    }
+  }
+  
+  .pagination-box {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+}
+
+// 统计卡片
+.stat-card {
+  background: $card-bg;
+  border-radius: $border-radius;
+  box-shadow: $shadow;
+  padding: 24px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
+  }
+  
+  .stat-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  
+  .stat-value {
+    font-size: 32px;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 8px;
+  }
+  
+  .stat-label {
+    font-size: 14px;
+    color: $text-secondary;
+  }
+}
+
+// 状态标签
+.status-active {
+  color: $success-color;
+}
+
+.status-inactive {
+  color: $danger-color;
+}
+
+// 操作按钮组
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+// 弹窗表单
+.dialog-form {
+  .el-form-item {
+    margin-bottom: 20px;
+  }
+}
+
+// Element Plus 自定义覆盖
+.el-button {
+  border-radius: 4px;
+  
+  &--primary {
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  border-radius: 4px;
+}
+
+.el-table {
+  border-radius: $border-radius;
+  
+  th.el-table__cell {
+    background-color: #FAFAFA !important;
+  }
+}
+
+.el-dialog {
+  border-radius: $border-radius;
+}
+
+.el-message-box {
+  border-radius: $border-radius;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+  
+  &:hover {
+    background: #a8a8a8;
+  }
+}
