@@ -51,10 +51,6 @@
           </el-button>
         </el-form-item>
       </el-form>
-      
-      <div class="login-footer">
-        <p>测试账号: admin / admin123</p>
-      </div>
     </div>
   </div>
 </template>
@@ -168,19 +164,6 @@ const handleLogin = async () => {
     width: 100%;
     height: 44px;
     font-size: 16px;
-  }
-}
-
-.login-footer {
-  text-align: center;
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid #EBEEF5;
-  
-  p {
-    font-size: 12px;
-    color: #909399;
-    margin: 0;
   }
 }
 </style>

@@ -56,11 +56,41 @@ npm run dev
 ### Docker 启动（可选）
 
 ```bash
-# 使用 docker-compose 一键启动
+# 1. 构建镜像（首次运行或代码更新后需要）
+docker-compose build
+
+# 2. 启动所有服务（后台运行）
 docker-compose up -d
 
-# 查看日志
+# 或者：构建并启动（一步完成）
+docker-compose up -d --build
+
+# 3. 查看服务状态
+docker-compose ps
+
+# 4. 查看日志
 docker-compose logs -f
+
+# 5. 查看特定服务的日志
+docker-compose logs -f backend
+docker-compose logs -f frontend
+docker-compose logs -f mysql
+
+# 6. 停止所有服务
+docker-compose stop
+
+# 7. 停止并删除容器
+docker-compose down
+
+# 8. 停止并删除容器、网络、数据卷（谨慎使用）
+docker-compose down -v
+
+# 9. 重启服务
+docker-compose restart
+
+# 10. 进入容器（调试用）
+docker-compose exec backend sh
+docker-compose exec mysql bash
 ```
 
 ## 2. Services
