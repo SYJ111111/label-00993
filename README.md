@@ -51,7 +51,7 @@ npm install
 npm run dev
 ```
 
-前端服务将在 http://localhost:5173 启动
+前端服务将在 http://localhost:8081 启动
 
 ### Docker 启动（可选）
 
@@ -97,7 +97,7 @@ docker-compose exec mysql bash
 
 | 服务 | 端口 | 说明 |
 |------|------|------|
-| admin-frontend | 5173 | 前端管理界面 |
+| admin-frontend | 8081 | 前端管理界面 |
 | scf-backend | 3000 | 后端 API 服务 |
 | mysql | 3307 | MySQL 数据库（Docker 映射端口，避免与本地 MySQL 冲突） |
 
