@@ -9,14 +9,14 @@
     <div class="search-box">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="模块">
-          <el-select v-model="searchForm.module" placeholder="请选择" clearable>
+          <el-select v-model="searchForm.module" placeholder="请选择" clearable style="width: 220px">
             <el-option label="认证管理" value="认证管理" />
             <el-option label="用户管理" value="用户管理" />
             <el-option label="云函数管理" value="云函数管理" />
           </el-select>
         </el-form-item>
         <el-form-item label="操作类型">
-          <el-select v-model="searchForm.action" placeholder="请选择" clearable>
+          <el-select v-model="searchForm.action" placeholder="请选择" clearable style="width: 220px">
             <el-option label="登录" value="LOGIN" />
             <el-option label="登出" value="LOGOUT" />
             <el-option label="创建" value="CREATE" />
@@ -33,6 +33,7 @@
             start-placeholder="开始日期"
             end-placeholder="结束日期"
             value-format="YYYY-MM-DD"
+            style="width: 320px"
             @change="handleDateChange"
           />
         </el-form-item>
@@ -236,3 +237,34 @@ onMounted(() => {
   fetchData()
 })
 </script>
+
+<style lang="scss" scoped>
+.search-box {
+  :deep(.el-form-item) {
+    margin-bottom: 16px;
+    margin-right: 16px;
+    
+    // 小屏幕时占满整行
+    @media (max-width: 768px) {
+      margin-right: 0;
+      width: 100%;
+    }
+    
+    // 最后一个表单项不需要底部间距
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  // 确保表单在换行时也有合适的间距
+  :deep(.el-form) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+  }
+}
+</style>

@@ -11,10 +11,10 @@
         <el-form-item label="用户名">
           <el-input 
             v-model="searchForm.username" 
-            placeholder="请输入用户名（支持模糊搜索）"
+            placeholder="请输入用户名"
             clearable
             @keyup.enter="handleSearch"
-            style="width: 200px"
+            style="width: 220px"
           />
         </el-form-item>
         <el-form-item label="状态">
@@ -22,7 +22,7 @@
             v-model="searchForm.status" 
             placeholder="全部状态" 
             clearable
-            style="width: 150px"
+            style="width: 220px"
           >
             <el-option label="启用" :value="1">
               <span style="display: flex; align-items: center;">
@@ -581,7 +581,30 @@ onMounted(() => {
 
 .search-box {
   :deep(.el-form-item) {
-    margin-bottom: 0;
+    margin-bottom: 16px;
+    margin-right: 16px;
+    
+    // 小屏幕时占满整行
+    @media (max-width: 768px) {
+      margin-right: 0;
+      width: 100%;
+    }
+    
+    // 最后一个表单项不需要底部间距
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  // 确保表单在换行时也有合适的间距
+  :deep(.el-form) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
   }
 }
 </style>

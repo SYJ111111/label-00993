@@ -13,11 +13,12 @@
             v-model="searchForm.name" 
             placeholder="请输入函数名称"
             clearable
+            style="width: 220px"
             @keyup.enter="handleSearch"
           />
         </el-form-item>
         <el-form-item label="运行时">
-          <el-select v-model="searchForm.runtime" placeholder="请选择" clearable>
+          <el-select v-model="searchForm.runtime" placeholder="请选择" clearable style="width: 220px">
             <el-option
               v-for="item in runtimeOptions"
               :key="item.value"
@@ -27,7 +28,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="请选择" clearable>
+          <el-select v-model="searchForm.status" placeholder="请选择" clearable style="width: 220px">
             <el-option label="运行中" value="Active" />
             <el-option label="已停用" value="Inactive" />
           </el-select>
@@ -567,6 +568,35 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
+.search-box {
+  :deep(.el-form-item) {
+    margin-bottom: 16px;
+    margin-right: 16px;
+    
+    // 小屏幕时占满整行
+    @media (max-width: 768px) {
+      margin-right: 0;
+      width: 100%;
+    }
+    
+    // 最后一个表单项不需要底部间距
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  // 确保表单在换行时也有合适的间距
+  :deep(.el-form) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+  }
+}
+
 .invoke-dialog {
   .invoke-result {
     margin-top: 16px;

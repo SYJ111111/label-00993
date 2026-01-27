@@ -69,8 +69,8 @@
     <!-- 快捷操作 -->
     <div class="page-card">
       <h3 style="margin-bottom: 16px; font-size: 16px;">快捷操作</h3>
-      <el-row :gutter="16">
-        <el-col :xs="24" :sm="8" :md="6">
+      <el-row :gutter="16" class="quick-action-row">
+        <el-col :xs="24" :sm="12" :md="8" :lg="8" :xl="8">
           <el-button 
             type="primary" 
             class="quick-action-btn"
@@ -80,7 +80,7 @@
             管理云函数
           </el-button>
         </el-col>
-        <el-col :xs="24" :sm="8" :md="6">
+        <el-col :xs="24" :sm="12" :md="8" :lg="8" :xl="8">
           <el-button 
             type="success" 
             class="quick-action-btn"
@@ -90,7 +90,7 @@
             管理用户
           </el-button>
         </el-col>
-        <el-col :xs="24" :sm="8" :md="6">
+        <el-col :xs="24" :sm="12" :md="8" :lg="8" :xl="8">
           <el-button 
             type="info" 
             class="quick-action-btn"
@@ -189,14 +189,40 @@ onMounted(() => {
   }
 }
 
+.quick-action-row {
+  .el-col {
+    margin-bottom: 16px;
+    
+    // 小屏幕及以上，最后一个按钮不需要底部间距
+    @media (min-width: 768px) {
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
 .quick-action-btn {
   width: 100%;
   height: 60px;
   font-size: 16px;
-  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   
   .el-icon {
     margin-right: 8px;
+    font-size: 18px;
+  }
+  
+  // 小屏幕适配
+  @media (max-width: 767px) {
+    height: 50px;
+    font-size: 14px;
+    
+    .el-icon {
+      font-size: 16px;
+    }
   }
 }
 </style>
