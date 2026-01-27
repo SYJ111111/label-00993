@@ -56,7 +56,7 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="description" label="描述" min-width="200" show-overflow-tooltip />
+        <el-table-column prop="description" label="描述" min-width="120" show-overflow-tooltip />
         <el-table-column prop="ip" label="IP地址" width="140" />
         <el-table-column prop="created_at" label="时间" width="180">
           <template #default="{ row }">
@@ -67,7 +67,7 @@
     </div>
     
     <!-- 快捷操作 -->
-    <div class="page-card">
+    <div class="page-card quick-action-card">
       <h3 style="margin-bottom: 16px; font-size: 16px;">快捷操作</h3>
       <el-row :gutter="16" class="quick-action-row">
         <el-col :xs="24" :sm="12" :md="8" :lg="8" :xl="8">
@@ -200,6 +200,10 @@ onMounted(() => {
       }
     }
   }
+}
+
+.quick-action-card {
+  margin-top: 24px;
 }
 
 .quick-action-btn {

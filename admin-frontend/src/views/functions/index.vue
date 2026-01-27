@@ -111,6 +111,7 @@
       :title="isEdit ? '编辑云函数' : '新建云函数'"
       width="600px"
       :close-on-click-modal="false"
+      :lock-scroll="false"
     >
       <el-form
         ref="formRef"
@@ -203,6 +204,7 @@
       title="调用云函数"
       width="700px"
       :close-on-click-modal="false"
+      :lock-scroll="false"
     >
       <div class="invoke-dialog">
         <el-alert 

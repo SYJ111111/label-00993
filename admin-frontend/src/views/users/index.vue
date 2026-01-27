@@ -132,6 +132,7 @@
       :title="isEdit ? '编辑用户' : '新增用户'"
       width="520px"
       :close-on-click-modal="false"
+      :lock-scroll="false"
       @close="handleDialogClose"
     >
       <el-form
