@@ -57,48 +57,56 @@ npm run dev
 
 ```bash
 # 1. 构建镜像（首次运行或代码更新后需要）
-docker-compose build
+docker compose build
 
 # 2. 启动所有服务（后台运行）
-docker-compose up -d
+docker compose up -d
 
 # 或者：构建并启动（一步完成）
-docker-compose up -d --build
+docker compose up -d --build
 
 # 3. 查看服务状态
-docker-compose ps
+docker compose ps
 
 # 4. 查看日志
-docker-compose logs -f
+docker compose logs -f
 
 # 5. 查看特定服务的日志
-docker-compose logs -f backend
-docker-compose logs -f frontend
-docker-compose logs -f mysql
+docker compose logs -f backend
+docker compose logs -f frontend
+docker compose logs -f mysql
 
 # 6. 停止所有服务
-docker-compose stop
+docker compose stop
 
 # 7. 停止并删除容器
-docker-compose down
+docker compose down
 
 # 8. 停止并删除容器、网络、数据卷（谨慎使用）
-docker-compose down -v
+docker compose down -v
 
 # 9. 重启服务
-docker-compose restart
+docker compose restart
 
 # 10. 进入容器（调试用）
-docker-compose exec backend sh
-docker-compose exec mysql bash
+docker compose exec backend sh
+docker compose exec mysql bash
 ```
+
+### Docker 访问地址
+
+启动成功后，可以通过以下地址访问：
+
+- **前端管理界面**: http://localhost:8081
+- **后端 API 服务**: http://localhost:3000
+- **MySQL 数据库**: localhost:3307（用户名：scf_admin，密码：scf_admin123）
 
 ## 2. Services
 
 | 服务 | 端口 | 说明 |
 |------|------|------|
-| admin-frontend | 8081 | 前端管理界面 |
-| scf-backend | 3000 | 后端 API 服务 |
+| admin-frontend | 8081 | 前端管理界面（本地开发：http://localhost:8081，Docker：http://localhost:8081） |
+| scf-backend | 3000 | 后端 API 服务（本地开发：http://localhost:3000，Docker：http://localhost:3000） |
 | mysql | 3307 | MySQL 数据库（Docker 映射端口，避免与本地 MySQL 冲突） |
 
 ### API 接口
