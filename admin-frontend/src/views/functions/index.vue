@@ -54,25 +54,25 @@
       </div>
       
       <el-table :data="tableData" v-loading="loading" stripe>
-        <el-table-column prop="name" label="函数名称" min-width="150" />
-        <el-table-column prop="runtime" label="运行时" width="120" />
-        <el-table-column prop="handler" label="入口函数" width="160" />
-        <el-table-column prop="region" label="地域" width="120">
+        <el-table-column prop="name" label="函数名称" min-width="120" />
+        <el-table-column prop="runtime" label="运行时" min-width="100" />
+        <el-table-column prop="handler" label="入口函数" min-width="140" />
+        <el-table-column prop="region" label="地域" min-width="80">
           <template #default="{ row }">
             {{ getRegionLabel(row.region) }}
           </template>
         </el-table-column>
-        <el-table-column prop="timeout" label="超时(s)" width="80" align="center" />
-        <el-table-column prop="memory_size" label="内存(MB)" width="90" align="center" />
-        <el-table-column prop="status" label="状态" width="100" align="center">
+        <el-table-column prop="timeout" label="超时(s)" min-width="80" align="center" />
+        <el-table-column prop="memory_size" label="内存(MB)" min-width="90" align="center" />
+        <el-table-column prop="status" label="状态" min-width="80" align="center">
           <template #default="{ row }">
             <el-tag :type="row.status === 'Active' ? 'success' : 'danger'" size="small">
               {{ row.status === 'Active' ? '运行中' : '已停用' }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="creator_name" label="创建人" width="100" />
-        <el-table-column label="操作" width="240" fixed="right">
+        <el-table-column prop="creator_name" label="创建人" min-width="80" />
+        <el-table-column label="操作" min-width="180">
           <template #default="{ row }">
             <div class="action-buttons">
               <el-button type="primary" link size="small" @click="handleInvoke(row)">
@@ -255,18 +255,18 @@
       size="700px"
     >
       <el-table :data="invokeLogs" v-loading="logsLoading" stripe>
-        <el-table-column prop="request_id" label="请求ID" width="220" show-overflow-tooltip />
-        <el-table-column prop="duration" label="时长(ms)" width="90" align="center" />
-        <el-table-column prop="mem_usage" label="内存(MB)" width="90" align="center" />
-        <el-table-column prop="status" label="状态" width="80" align="center">
+        <el-table-column prop="request_id" label="请求ID" min-width="180" show-overflow-tooltip />
+        <el-table-column prop="duration" label="时长(ms)" min-width="90" align="center" />
+        <el-table-column prop="mem_usage" label="内存(MB)" min-width="90" align="center" />
+        <el-table-column prop="status" label="状态" min-width="80" align="center">
           <template #default="{ row }">
             <el-tag :type="row.status === 'success' ? 'success' : 'danger'" size="small">
               {{ row.status === 'success' ? '成功' : '失败' }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="invoked_by_name" label="调用人" width="100" />
-        <el-table-column prop="created_at" label="时间" width="170">
+        <el-table-column prop="invoked_by_name" label="调用人" min-width="90" />
+        <el-table-column prop="created_at" label="时间" min-width="150">
           <template #default="{ row }">
             {{ formatTime(row.created_at) }}
           </template>

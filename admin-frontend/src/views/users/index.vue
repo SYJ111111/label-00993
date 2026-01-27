@@ -69,11 +69,11 @@
         stripe
         empty-text="暂无用户数据"
       >
-        <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="username" label="用户名" width="150" />
-        <el-table-column prop="nickname" label="昵称" width="150" />
-        <el-table-column prop="email" label="邮箱" min-width="200" />
-        <el-table-column prop="status" label="状态" width="100" align="center">
+        <el-table-column prop="id" label="ID" min-width="80" />
+        <el-table-column prop="username" label="用户名" min-width="120" />
+        <el-table-column prop="nickname" label="昵称" min-width="120" />
+        <el-table-column prop="email" label="邮箱" min-width="180" />
+        <el-table-column prop="status" label="状态" min-width="80" align="center">
           <template #default="{ row }">
             <el-switch
               v-model="row.status"
@@ -84,12 +84,12 @@
             />
           </template>
         </el-table-column>
-        <el-table-column prop="created_at" label="创建时间" width="180">
+        <el-table-column prop="created_at" label="创建时间" min-width="160">
           <template #default="{ row }">
             {{ formatTime(row.created_at) }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="180" fixed="right">
+        <el-table-column label="操作" min-width="140">
           <template #default="{ row }">
             <div class="action-buttons">
               <el-button 
@@ -98,7 +98,7 @@
                 size="small" 
                 @click="handleEdit(row)"
               >
-                <el-icon><Edit /></el-icon> 编辑
+                编辑
               </el-button>
               <el-button 
                 type="danger" 
@@ -106,7 +106,7 @@
                 size="small" 
                 @click="handleDelete(row)"
               >
-                <el-icon><Delete /></el-icon> 删除
+                删除
               </el-button>
             </div>
           </template>
@@ -184,14 +184,8 @@
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-radio-group v-model="formData.status">
-            <el-radio :value="1">
-              <el-icon><CircleCheck /></el-icon>
-              启用
-            </el-radio>
-            <el-radio :value="0">
-              <el-icon><CircleClose /></el-icon>
-              禁用
-            </el-radio>
+            <el-radio-button :value="1">启用</el-radio-button>
+            <el-radio-button :value="0">禁用</el-radio-button>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -566,13 +560,6 @@ onMounted(() => {
     }
   }
   
-  :deep(.el-radio) {
-    margin-right: 24px;
-    
-    .el-icon {
-      margin-right: 4px;
-    }
-  }
   
   :deep(.el-form-item) {
     margin-bottom: 22px;

@@ -5,6 +5,7 @@ const bcrypt = require('bcryptjs');
 const { responseHelper } = require('../utils/response');
 const { validator } = require('../utils/validator');
 const { logger } = require('../utils/logger');
+const { ensureUTF8, fixEncoding } = require('../utils/encoding');
 const userService = require('../services/userService');
 const logService = require('../services/logService');
 
@@ -25,7 +26,68 @@ const userController = {
       status: status !== undefined ? parseInt(status) : undefined
     });
 
-    return responseHelper.page(result.list, result.total, pageNum, size);
+    // 处理编码问题，确保昵称等字段使用正确的 UTF-8 编码
+    const processedList = result.list.map(user => {
+      const processedUser = { ...user };
+      
+      // 处理昵称编码 - 优先尝试修复双重编码
+      if (processedUser.nickname) {
+        let nickname = String(processedUser.nickname);
+        
+        // 如果昵称不包含中文字符，尝试修复
+        if (!/[\u4e00-\u9fa5]/.test(nickname)) {
+          // 尝试双重解码
+          try {
+            // 方法1: 将字符串的每个字符作为 Latin-1 字节，转换为 UTF-8
+            const bytes = [];
+            for (let i = 0; i < nickname.length; i++) {
+              bytes.push(nickname.charCodeAt(i));
+            }
+            const buffer1 = Buffer.from(bytes);
+            const decoded1 = buffer1.toString('utf8');
+            
+            // 如果第一次解码成功
+            if (/[\u4e00-\u9fa5]/.test(decoded1)) {
+              nickname = decoded1;
+            } else {
+              // 尝试第二次解码
+              const bytes2 = [];
+              for (let i = 0; i < decoded1.length; i++) {
+                bytes2.push(decoded1.charCodeAt(i));
+              }
+              const buffer2 = Buffer.from(bytes2);
+              const decoded2 = buffer2.toString('utf8');
+              if (/[\u4e00-\u9fa5]/.test(decoded2)) {
+                nickname = decoded2;
+              }
+            }
+          } catch (e) {
+            // 解码失败，使用原来的修复函数
+            nickname = fixEncoding(nickname);
+          }
+        }
+        
+        nickname = ensureUTF8(nickname);
+        processedUser.nickname = nickname;
+      }
+      
+      // 处理用户名编码
+      if (processedUser.username) {
+        processedUser.username = ensureUTF8(String(processedUser.username));
+      }
+      
+      // 处理邮箱编码
+      if (processedUser.email) {
+        processedUser.email = ensureUTF8(String(processedUser.email));
+      }
+      
+      // 移除敏感信息
+      delete processedUser.password;
+      
+      return processedUser;
+    });
+
+    return responseHelper.page(processedList, result.total, pageNum, size);
   },
 
   /**
@@ -39,10 +101,57 @@ const userController = {
       return responseHelper.error('用户不存在', 404);
     }
 
-    // 移除敏感信息
-    delete user.password;
+    // 处理编码问题，确保昵称等字段使用正确的 UTF-8 编码
+    let nickname = user.nickname || '';
     
-    return responseHelper.success(user);
+    // 如果昵称不包含中文字符，尝试修复双重编码
+    if (nickname && !/[\u4e00-\u9fa5]/.test(nickname)) {
+      try {
+        // 尝试双重解码
+        const bytes = [];
+        for (let i = 0; i < nickname.length; i++) {
+          bytes.push(nickname.charCodeAt(i));
+        }
+        const buffer1 = Buffer.from(bytes);
+        const decoded1 = buffer1.toString('utf8');
+        
+        if (/[\u4e00-\u9fa5]/.test(decoded1)) {
+          nickname = decoded1;
+        } else {
+          // 尝试第二次解码
+          const bytes2 = [];
+          for (let i = 0; i < decoded1.length; i++) {
+            bytes2.push(decoded1.charCodeAt(i));
+          }
+          const buffer2 = Buffer.from(bytes2);
+          const decoded2 = buffer2.toString('utf8');
+          if (/[\u4e00-\u9fa5]/.test(decoded2)) {
+            nickname = decoded2;
+          } else {
+            nickname = fixEncoding(String(nickname));
+          }
+        }
+      } catch (e) {
+        nickname = fixEncoding(String(nickname));
+      }
+    } else {
+      nickname = fixEncoding(String(nickname));
+    }
+    
+    nickname = ensureUTF8(nickname);
+    
+    const userInfo = {
+      id: user.id,
+      username: ensureUTF8(String(user.username || '')),
+      nickname: nickname,
+      email: user.email ? ensureUTF8(String(user.email)) : null,
+      avatar: user.avatar ? ensureUTF8(String(user.avatar)) : null,
+      status: user.status,
+      created_at: user.created_at,
+      updated_at: user.updated_at
+    };
+    
+    return responseHelper.success(userInfo);
   },
 
   /**

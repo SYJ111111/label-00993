@@ -2,6 +2,11 @@
 -- Database: scf_admin
 -- MySQL 8.0+
 
+-- 设置字符集，确保中文正确显示
+SET NAMES utf8mb4;
+SET CHARACTER SET utf8mb4;
+SET character_set_connection = utf8mb4;
+
 -- 创建数据库
 CREATE DATABASE IF NOT EXISTS scf_admin DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 

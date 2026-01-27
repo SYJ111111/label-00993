@@ -12,6 +12,8 @@ services:
       MYSQL_USER: scf_admin
       MYSQL_PASSWORD: scf_admin123
       TZ: Asia/Shanghai
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
     ports:
       - "3307:3306"  # 映射到 3307 避免与本地 MySQL 冲突
     volumes:
@@ -58,7 +60,7 @@ services:
     container_name: scf-admin-frontend
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "8081:80"
     depends_on:
       - backend
     networks:

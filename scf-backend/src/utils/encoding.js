@@ -47,14 +47,17 @@ function fixEncoding(str) {
   }
   
   // 检查是否包含乱码字符（UTF-8 被错误解释为 Latin-1 的典型特征）
-  // 例如：ç³»ç»Ÿç®¡ç†å'˜ 这种模式
   const latin1Pattern = /[àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ]/;
   
+  // 方法1: 尝试将 Latin-1 字节重新解释为 UTF-8（单次解码）
   if (latin1Pattern.test(str) && str.length > 0) {
     try {
-      // 尝试将 Latin-1 字节重新解释为 UTF-8
-      // 这是修复 UTF-8 被错误解释为 Latin-1 的标准方法
-      const buffer = Buffer.from(str, 'latin1');
+      // 将字符串的每个字符的 charCode 作为字节，重新解释为 UTF-8
+      const bytes = [];
+      for (let i = 0; i < str.length; i++) {
+        bytes.push(str.charCodeAt(i));
+      }
+      const buffer = Buffer.from(bytes);
       const fixed = buffer.toString('utf8');
       
       // 检查修复后的字符串是否包含中文字符
@@ -66,32 +69,70 @@ function fixEncoding(str) {
     }
   }
   
-  // 如果字符串看起来像是乱码，尝试其他修复方法
-  // 检查是否包含典型的乱码模式
-  if (str.includes('ç') || str.includes('»') || str.includes('Ÿ') || str.includes('³')) {
-    try {
-      // 方法1: 将字符串作为 Latin-1 编码的字节重新解释为 UTF-8
-      const bytes = [];
-      for (let i = 0; i < str.length; i++) {
-        bytes.push(str.charCodeAt(i));
+  // 方法2: 双重解码（处理双重编码的情况）
+  // 这种情况通常发生在：UTF-8 字符串被错误地当作 Latin-1 读取，然后又用 UTF-8 编码了一次
+  try {
+    // 第一次解码：将字符串作为 Latin-1 字节序列，转换为 UTF-8
+    const bytes1 = [];
+    for (let i = 0; i < str.length; i++) {
+      bytes1.push(str.charCodeAt(i));
+    }
+    const buffer1 = Buffer.from(bytes1);
+    const decoded1 = buffer1.toString('utf8');
+    
+    // 如果第一次解码后包含中文字符，返回
+    if (/[\u4e00-\u9fa5]/.test(decoded1)) {
+      return decoded1;
+    }
+    
+    // 如果第一次解码后还是乱码，尝试第二次解码
+    if (decoded1.length > 0 && (latin1Pattern.test(decoded1) || decoded1.includes('ç') || decoded1.includes('»'))) {
+      const bytes2 = [];
+      for (let i = 0; i < decoded1.length; i++) {
+        bytes2.push(decoded1.charCodeAt(i));
       }
-      const buffer = Buffer.from(bytes);
-      const fixed = buffer.toString('utf8');
+      const buffer2 = Buffer.from(bytes2);
+      const decoded2 = buffer2.toString('utf8');
       
-      if (/[\u4e00-\u9fa5]/.test(fixed)) {
-        return fixed;
+      if (/[\u4e00-\u9fa5]/.test(decoded2)) {
+        return decoded2;
       }
-      
-      // 方法2: 直接使用 Latin-1 到 UTF-8 的转换
-      const buffer2 = Buffer.from(str, 'latin1');
+    }
+  } catch (e) {
+    // 修复失败
+  }
+  
+  // 方法3: 使用 Buffer.from(str, 'latin1') 方式（更直接的方法）
+  try {
+    const buffer = Buffer.from(str, 'latin1');
+    const fixed = buffer.toString('utf8');
+    
+    if (/[\u4e00-\u9fa5]/.test(fixed)) {
+      return fixed;
+    }
+    
+    // 如果还是乱码，尝试双重解码
+    if (latin1Pattern.test(fixed) || fixed.includes('ç') || fixed.includes('»')) {
+      const buffer2 = Buffer.from(fixed, 'latin1');
       const fixed2 = buffer2.toString('utf8');
-      
       if (/[\u4e00-\u9fa5]/.test(fixed2)) {
         return fixed2;
       }
-    } catch (e) {
-      // 修复失败
     }
+  } catch (e) {
+    // 修复失败
+  }
+  
+  // 方法4: 特殊处理已知的乱码模式
+  // 根据数据库中的 HEX 值，这些可能是双重编码的中文
+  // 系统管理员 -> ç³»ç»Ÿç®¡ç†å'˜
+  // 演示用户 -> ç³»ç»Ÿç®¡ç†å'˜
+  const knownMappings = {
+    // 这里可以根据实际乱码添加映射
+  };
+  
+  if (knownMappings[str]) {
+    return knownMappings[str];
   }
   
   return str;

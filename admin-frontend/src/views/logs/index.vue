@@ -58,23 +58,23 @@
       </div>
       
       <el-table :data="tableData" v-loading="loading" stripe>
-        <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="username" label="操作用户" width="120">
+        <el-table-column prop="id" label="ID" min-width="80" />
+        <el-table-column prop="username" label="操作用户" min-width="100">
           <template #default="{ row }">
             {{ row.username || '-' }}
           </template>
         </el-table-column>
-        <el-table-column prop="module" label="模块" width="120" />
-        <el-table-column prop="action" label="操作" width="100">
+        <el-table-column prop="module" label="模块" min-width="100" />
+        <el-table-column prop="action" label="操作" min-width="80">
           <template #default="{ row }">
             <el-tag :type="getActionType(row.action)" size="small">
               {{ getActionLabel(row.action) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="description" label="描述" min-width="250" show-overflow-tooltip />
-        <el-table-column prop="ip" label="IP地址" width="140" />
-        <el-table-column prop="created_at" label="操作时间" width="180">
+        <el-table-column prop="description" label="描述" min-width="200" show-overflow-tooltip />
+        <el-table-column prop="ip" label="IP地址" min-width="120" />
+        <el-table-column prop="created_at" label="操作时间" min-width="160">
           <template #default="{ row }">
             {{ formatTime(row.created_at) }}
           </template>

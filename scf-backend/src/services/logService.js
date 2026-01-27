@@ -57,8 +57,10 @@ const logService = {
       countParams.push(endDate + ' 23:59:59');
     }
 
-    sql += ' ORDER BY ol.created_at DESC LIMIT ? OFFSET ?';
-    params.push(pageSize, (page - 1) * pageSize);
+    // LIMIT 和 OFFSET 不能使用参数化查询，需要直接拼接（已确保为数字类型）
+    const limit = parseInt(pageSize) || 10;
+    const offset = parseInt((page - 1) * pageSize) || 0;
+    sql += ` ORDER BY ol.created_at DESC LIMIT ${limit} OFFSET ${offset}`;
 
     const [list, countResult] = await Promise.all([
       query(sql, params),
@@ -112,14 +114,16 @@ const logService = {
    * 获取最近日志
    */
   async getRecent(limit = 10) {
+    // LIMIT 不能使用参数化查询，需要直接拼接（已确保为数字类型）
+    const limitValue = parseInt(limit) || 10;
     const sql = `
       SELECT ol.*, u.username 
       FROM operation_log ol 
       LEFT JOIN user u ON ol.user_id = u.id 
       ORDER BY ol.created_at DESC 
-      LIMIT ?
+      LIMIT ${limitValue}
     `;
-    return await query(sql, [limit]);
+    return await query(sql);
   },
 
   /**

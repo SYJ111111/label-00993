@@ -69,6 +69,8 @@ async function query(sql, params = []) {
   try {
     const connection = await getPool().getConnection();
     try {
+      // 确保使用正确的字符集
+      await connection.execute('SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci');
       const [rows] = await connection.execute(sql, params);
       return rows;
     } finally {

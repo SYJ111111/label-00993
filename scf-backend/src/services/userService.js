@@ -45,8 +45,10 @@ const userService = {
       countParams.push(status);
     }
 
-    sql += ' ORDER BY created_at DESC LIMIT ? OFFSET ?';
-    params.push(pageSize, (page - 1) * pageSize);
+    // LIMIT 和 OFFSET 不能使用参数化查询，需要直接拼接（已确保为数字类型）
+    const limit = parseInt(pageSize) || 10;
+    const offset = parseInt((page - 1) * pageSize) || 0;
+    sql += ` ORDER BY created_at DESC LIMIT ${limit} OFFSET ${offset}`;
 
     const [list, countResult] = await Promise.all([
       query(sql, params),

@@ -62,8 +62,10 @@ const functionService = {
       countParams.push(status);
     }
 
-    sql += ' ORDER BY cf.created_at DESC LIMIT ? OFFSET ?';
-    params.push(pageSize, (page - 1) * pageSize);
+    // LIMIT 和 OFFSET 不能使用参数化查询，需要直接拼接（已确保为数字类型）
+    const limit = parseInt(pageSize) || 10;
+    const offset = parseInt((page - 1) * pageSize) || 0;
+    sql += ` ORDER BY cf.created_at DESC LIMIT ${limit} OFFSET ${offset}`;
 
     const [list, countResult] = await Promise.all([
       query(sql, params),
@@ -145,18 +147,21 @@ const functionService = {
    * 获取调用日志
    */
   async getInvokeLogs({ functionId, page, pageSize }) {
+    // LIMIT 和 OFFSET 不能使用参数化查询，需要直接拼接（已确保为数字类型）
+    const limit = parseInt(pageSize) || 10;
+    const offset = parseInt((page - 1) * pageSize) || 0;
     const sql = `
       SELECT fil.*, u.username as invoked_by_name 
       FROM function_invoke_log fil 
       LEFT JOIN user u ON fil.invoked_by = u.id 
       WHERE fil.function_id = ? 
       ORDER BY fil.created_at DESC 
-      LIMIT ? OFFSET ?
+      LIMIT ${limit} OFFSET ${offset}
     `;
     const countSql = 'SELECT COUNT(*) as total FROM function_invoke_log WHERE function_id = ?';
 
     const [list, countResult] = await Promise.all([
-      query(sql, [functionId, pageSize, (page - 1) * pageSize]),
+      query(sql, [functionId]),
       query(countSql, [functionId])
     ]);
 
