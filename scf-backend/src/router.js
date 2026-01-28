@@ -101,8 +101,12 @@ async function router(request) {
   // 执行处理器
   try {
     const result = await route.handler(request);
+    // 根据业务错误码设置对应的 HTTP 状态码
+    const statusCode = result.code !== undefined && result.code !== 0 
+      ? (result.code >= 400 && result.code < 600 ? result.code : 200)
+      : 200;
     return {
-      statusCode: 200,
+      statusCode,
       body: result
     };
   } catch (error) {

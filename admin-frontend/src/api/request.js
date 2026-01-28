@@ -34,15 +34,24 @@ request.interceptors.response.use(
   (response) => {
     const res = response.data
     
-    // 业务错误处理
+    // 业务错误处理（HTTP 200 但业务错误码不是 0）
     if (res.code !== 0) {
-      ElMessage.error(res.message || '请求失败')
+      const isLoginRequest = response.config?.url?.includes('/auth/login')
       
-      // Token 过期或无效
+      // Token 过期或无效（非登录接口）
       if (res.code === 401) {
-        const userStore = useUserStore()
-        userStore.logout()
-        router.push('/login')
+        if (!isLoginRequest) {
+          ElMessage.error(res.message || '登录已过期，请重新登录')
+          const userStore = useUserStore()
+          userStore.logout()
+          router.push('/login')
+        } else {
+          // 登录接口的 401 错误：如果 HTTP 状态码是 200，这里显示；如果是 401，由错误拦截器显示
+          // 这样可以避免重复显示
+          ElMessage.error(res.message || '用户名或密码错误')
+        }
+      } else {
+        ElMessage.error(res.message || '请求失败')
       }
       
       return Promise.reject(new Error(res.message || 'Error'))
@@ -55,13 +64,31 @@ request.interceptors.response.use(
     
     // HTTP 错误处理
     const status = error.response?.status
+    const isLoginRequest = error.config?.url?.includes('/auth/login')
+    
+    // 如果响应中有业务错误码，优先使用业务错误信息
+    // 这样可以避免重复显示错误信息
+    if (error.response?.data?.code !== undefined && error.response?.data?.code !== 0) {
+      // 业务错误码已存在，说明后端返回了业务错误信息
+      // 对于登录接口的 401 错误，这里显示一次即可
+      // 成功拦截器不会被调用（因为 HTTP 状态码不是 2xx）
+      const backendMessage = error.response.data.message || '请求失败'
+      ElMessage.error(backendMessage)
+      return Promise.reject(error)
+    }
+    
+    // HTTP 错误处理（没有业务错误码的情况）
     let message = '网络错误，请稍后重试'
     
     if (status === 401) {
-      message = '登录已过期，请重新登录'
-      const userStore = useUserStore()
-      userStore.logout()
-      router.push('/login')
+      if (isLoginRequest) {
+        message = '用户名或密码错误'
+      } else {
+        message = '登录已过期，请重新登录'
+        const userStore = useUserStore()
+        userStore.logout()
+        router.push('/login')
+      }
     } else if (status === 403) {
       message = '没有权限访问'
     } else if (status === 404) {

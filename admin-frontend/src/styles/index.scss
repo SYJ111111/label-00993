@@ -110,6 +110,11 @@ a {
     margin-bottom: 0;
     margin-right: 16px;
   }
+  
+  // 确保表单内容左对齐
+  :deep(.el-form) {
+    justify-content: flex-start;
+  }
 }
 
 // 表格区域
@@ -118,6 +123,7 @@ a {
   border-radius: $border-radius;
   box-shadow: $shadow;
   padding: 20px;
+  margin-bottom: 0; // 确保与其他页面对齐，最后一个元素不需要底部边距
   
   .table-header {
     display: flex;
@@ -130,6 +136,12 @@ a {
       font-weight: 500;
       color: $text-primary;
     }
+  }
+  
+  // 确保表格不超出容器
+  :deep(.el-table) {
+    width: 100%;
+    max-width: 100%;
   }
   
   .pagination-box {
@@ -168,6 +180,22 @@ a {
   .stat-label {
     font-size: 14px;
     color: $text-secondary;
+  }
+}
+
+// 确保仪表盘的统计卡片与云函数管理的搜索框/表格左对齐
+// Element Plus 的 el-row 使用 gutter="16" 时：
+// - el-row 有 margin-left: -8px, margin-right: -8px  
+// - el-col 有 padding-left: 8px, padding-right: 8px
+// 第一个统计卡片的左边缘 = page-container padding (24px) + el-row margin (-8px) + el-col padding (8px) = 24px
+// 搜索框和表格的左边缘 = page-container padding (24px) = 24px
+// 理论上应该对齐，但为了确保完全一致，调整仪表盘的第一个 el-col
+.page-container {
+  // 仪表盘的统计卡片行 - 确保第一个卡片从左边开始
+  .stat-row {
+    :deep(.el-col:first-child) {
+      padding-left: 0 !important; // 第一个卡片左对齐，与搜索框/表格对齐
+    }
   }
 }
 

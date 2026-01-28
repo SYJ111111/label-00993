@@ -184,22 +184,68 @@ docker compose exec mysql bash
 ├── admin-frontend/          # 前端项目
 │   ├── src/
 │   │   ├── api/             # API 接口
+│   │   │   ├── auth.js
+│   │   │   ├── dashboard.js
+│   │   │   ├── function.js
+│   │   │   ├── log.js
+│   │   │   ├── request.js
+│   │   │   └── user.js
 │   │   ├── layout/          # 布局组件
+│   │   │   └── index.vue
 │   │   ├── router/          # 路由配置
+│   │   │   └── index.js
 │   │   ├── store/           # 状态管理
+│   │   │   └── user.js
 │   │   ├── styles/          # 全局样式
-│   │   └── views/           # 页面视图
+│   │   │   └── index.scss
+│   │   ├── views/           # 页面视图
+│   │   │   ├── dashboard/   # 仪表盘
+│   │   │   ├── functions/   # 云函数管理
+│   │   │   ├── login/       # 登录页
+│   │   │   ├── logs/        # 操作日志
+│   │   │   └── users/       # 用户管理
+│   │   ├── App.vue
+│   │   ├── main.js
+│   │   ├── auto-imports.d.ts
+│   │   └── components.d.ts
+│   ├── public/              # 静态资源
+│   │   └── vite.svg
+│   ├── Dockerfile           # Docker 镜像配置
+│   ├── index.html
+│   ├── nginx.conf           # Nginx 配置
 │   ├── package.json
 │   └── vite.config.js
 │
 ├── scf-backend/             # 后端项目
 │   ├── src/
 │   │   ├── config/          # 配置文件
+│   │   │   ├── database.js
+│   │   │   └── mock-database.js
 │   │   ├── controllers/     # 控制器
+│   │   │   ├── authController.js
+│   │   │   ├── dashboardController.js
+│   │   │   ├── functionController.js
+│   │   │   ├── logController.js
+│   │   │   └── userController.js
 │   │   ├── middleware/      # 中间件
+│   │   │   ├── auth.js
+│   │   │   └── cors.js
 │   │   ├── services/        # 服务层
-│   │   └── utils/           # 工具类
+│   │   │   ├── functionService.js
+│   │   │   ├── logService.js
+│   │   │   └── userService.js
+│   │   ├── utils/           # 工具类
+│   │   │   ├── encoding.js
+│   │   │   ├── logger.js
+│   │   │   ├── response.js
+│   │   │   └── validator.js
+│   │   └── router.js        # 路由配置
 │   ├── sql/                 # SQL 脚本
+│   │   ├── schema.sql       # 数据库表结构
+│   │   └── fix-encoding.sql # 编码修复脚本
+│   ├── Dockerfile           # Docker 镜像配置
+│   ├── .env.example         # 环境变量示例
+│   ├── fix-encoding.js      # 编码修复工具
 │   ├── index.js             # 云函数入口
 │   ├── local-server.js      # 本地开发服务器
 │   ├── serverless.yml       # 云函数配置

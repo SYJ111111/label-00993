@@ -112,6 +112,7 @@
       width="600px"
       :close-on-click-modal="false"
       :lock-scroll="false"
+      @close="handleDialogClose"
     >
       <el-form
         ref="formRef"
@@ -191,7 +192,7 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button @click="handleCancel">取消</el-button>
         <el-button type="primary" :loading="submitting" @click="handleSubmit">
           确定
         </el-button>
@@ -289,7 +290,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, nextTick } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { 
   getFunctionList, 
@@ -441,6 +442,12 @@ const handleAdd = () => {
     status: 'Active'
   })
   dialogVisible.value = true
+  // 清除表单验证状态
+  nextTick(() => {
+    if (formRef.value) {
+      formRef.value.clearValidate()
+    }
+  })
 }
 
 // 编辑
@@ -458,6 +465,24 @@ const handleEdit = (row) => {
     status: row.status
   })
   dialogVisible.value = true
+  // 清除表单验证状态
+  nextTick(() => {
+    if (formRef.value) {
+      formRef.value.clearValidate()
+    }
+  })
+}
+
+// 对话框关闭时清除表单验证状态
+const handleDialogClose = () => {
+  if (formRef.value) {
+    formRef.value.clearValidate()
+  }
+}
+
+// 取消按钮
+const handleCancel = () => {
+  dialogVisible.value = false
 }
 
 // 提交表单
@@ -592,6 +617,7 @@ onMounted(() => {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
+    justify-content: flex-start; // 确保内容左对齐
     
     @media (max-width: 768px) {
       flex-direction: column;
